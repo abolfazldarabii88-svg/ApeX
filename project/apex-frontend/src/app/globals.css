@@ -146,3 +146,142 @@ button:active, a:active {
 .admin-field::placeholder { color: rgba(255,255,255,.3); }
 .admin-label { display: block; color: rgba(255,255,255,.55); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
 .admin-label .admin-field { margin-top: 9px; font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+
+/* APEX reference-led home experience */
+.apex-home{background:#05070b;color:#f5f7fb;padding-bottom:72px;overflow:hidden}
+.apex-hero{position:relative;min-height:790px;height:min(890px,calc(100svh - 92px));max-height:940px;padding:34px clamp(22px,5vw,84px) 82px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 60% 54%,rgba(28,66,139,.24),transparent 40%),linear-gradient(115deg,#070a10 0%,#080d17 48%,#05070b 100%)}
+.apex-hero-grid{position:absolute;inset:0;z-index:-2;opacity:.24;background-image:linear-gradient(rgba(139,165,208,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(139,165,208,.075) 1px,transparent 1px);background-size:74px 74px;mask-image:linear-gradient(90deg,black,transparent 88%)}
+.apex-hero-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(100px);pointer-events:none}
+.apex-glow-one{width:420px;height:420px;right:17%;top:18%;background:rgba(35,91,201,.18)}
+.apex-glow-two{width:300px;height:300px;right:3%;bottom:4%;background:rgba(28,61,125,.13)}
+.apex-hero-topline,.apex-hero-bottom{display:flex;align-items:center;justify-content:space-between;color:rgba(213,223,241,.43);font-size:9px;letter-spacing:.2em;font-weight:700}
+.apex-hero-topline span:first-child{display:flex;align-items:center;gap:10px;color:#8daeff}
+.apex-hero-topline i,.apex-hero-bottom i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4b83ff;box-shadow:0 0 14px #2f6bff}
+.apex-hero-topline b{color:#4b83ff;margin:0 7px}
+.apex-hero-copy{position:absolute;z-index:4;left:clamp(22px,7vw,112px);top:22%;width:min(440px,38vw)}
+.apex-eyebrow{display:block;color:#78a0ff;font-size:9px;letter-spacing:.24em;font-weight:800;margin:0 0 22px}
+.apex-hero-copy h1{font-size:clamp(4.4rem,8vw,8.2rem);line-height:.79;letter-spacing:-.085em;font-weight:700}
+.apex-hero-copy h1 span{color:#f5f7fb}
+.apex-hero-copy h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(181,199,231,.7);margin-left:10px}
+.apex-hero-description{max-width:310px;margin-top:27px;color:#9aa8bf;font-size:13px;line-height:1.9}
+.apex-hero-actions{display:flex;align-items:center;gap:25px;margin-top:28px;flex-wrap:wrap}
+.apex-primary-cta,.apex-outline-cta{display:inline-flex;align-items:center;gap:22px;background:#2f6bff;color:white;border-radius:3px;padding:15px 19px;font-size:9px;letter-spacing:.13em;font-weight:800;box-shadow:0 10px 34px rgba(47,107,255,.2);transition:transform .25s,background .25s}
+.apex-primary-cta:hover{background:#4a7eff;transform:translateY(-3px)}
+.apex-text-link{display:inline-flex;align-items:center;gap:10px;color:#aab8d0;font-size:9px;letter-spacing:.13em;font-weight:800}
+.apex-hero-index{display:flex;align-items:center;gap:12px;margin-top:54px;color:#53617a;font-size:10px;letter-spacing:.1em}
+.apex-hero-index strong{font-size:22px;color:#eaf0fc}
+.apex-hero-index>span{width:64px;height:1px;background:linear-gradient(90deg,#3977ff,rgba(57,119,255,.1))}
+.apex-hero-index small{font-size:8px;letter-spacing:.19em;color:#6d7a91}
+.apex-car-stage{position:absolute;z-index:1;left:31%;right:9%;top:17%;bottom:12%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.apex-car-image{position:absolute;inset:9% -3% 12%;z-index:2}
+.apex-car-image img{object-fit:contain;filter:drop-shadow(0 28px 34px rgba(0,0,0,.62))}
+.apex-stage-orbit{position:absolute;border:1px solid rgba(106,149,232,.13);border-radius:50%;aspect-ratio:1}
+.orbit-a{width:min(55vw,640px);transform:scaleY(.38) rotate(-12deg)}
+.orbit-b{width:min(68vw,790px);transform:scaleY(.35) rotate(13deg);border-style:dashed;opacity:.55}
+.apex-stage-caption{position:absolute;left:8%;right:6%;top:4%;display:flex;justify-content:space-between;color:rgba(182,200,234,.42);font-size:8px;letter-spacing:.2em}
+.apex-image-shadow{position:absolute;bottom:15%;left:17%;right:9%;height:34px;border-radius:50%;background:#000;filter:blur(24px);opacity:.85}
+.apex-image-watermark{position:absolute;z-index:0;right:9%;top:15%;font-size:clamp(180px,30vw,420px);line-height:1;font-weight:800;color:rgba(112,149,216,.035);letter-spacing:-.12em}
+.apex-car-spec{position:absolute;z-index:3;right:7%;bottom:15%;display:flex;align-items:center;gap:10px;color:#7f91b2;font-size:8px;letter-spacing:.18em}
+.apex-car-spec b{color:#eaf0fc;font-size:12px;letter-spacing:0;margin-left:8px}
+.apex-paint-panel{position:absolute;z-index:5;right:clamp(22px,5vw,78px);top:25%;width:174px;padding:19px 17px;border:1px solid rgba(173,197,238,.15);border-radius:9px;background:linear-gradient(145deg,rgba(25,36,57,.76),rgba(8,13,22,.75));backdrop-filter:blur(24px);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.apex-panel-heading{display:flex;justify-content:space-between;color:#8092b4;font-size:8px;letter-spacing:.14em;font-weight:800}
+.apex-panel-heading span+span{color:#53627d}
+.apex-paint-panel>p{font-size:11px;color:#d7e0f0;margin:17px 0 12px}
+.apex-paint-list{display:flex;gap:8px;margin-bottom:12px}
+.apex-paint-list button{position:relative;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;transition:transform .2s,border .2s}
+.apex-paint-list button.selected{outline:1px solid #8eafff;outline-offset:3px;transform:scale(.92)}
+.apex-paint-list button span{position:absolute;inset:2px;border-radius:50%}
+.apex-paint-list button svg{position:relative;z-index:1;filter:drop-shadow(0 1px 2px #000)}
+.apex-paint-panel>strong{font-size:9px;color:#a9bad7;font-weight:600}
+.apex-panel-divider{height:1px;background:rgba(255,255,255,.1);margin:17px 0}
+.apex-panel-label{display:block;color:#6f7f9b;font-size:8px;letter-spacing:.18em;margin-bottom:7px}
+.apex-model-name{display:block;font-size:12px;color:#f2f5fc}
+.apex-model-price{display:block;color:#89a9f6;font-size:14px;font-weight:800;margin-top:7px}
+.apex-panel-next{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:16px;padding-top:13px;border-top:1px solid rgba(255,255,255,.1);color:#c3d2ee;font-size:8px;letter-spacing:.13em;font-weight:800}
+.apex-hero-bottom{position:absolute;left:clamp(22px,5vw,84px);right:clamp(22px,5vw,84px);bottom:29px}
+.apex-hero-bottom span{display:flex;align-items:center;gap:9px}
+.apex-machine-strip,.apex-premium,.apex-collections{max-width:1400px;margin:0 auto;padding:105px clamp(22px,5vw,80px)}
+.apex-strip-heading,.apex-collections-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:38px}
+.apex-strip-heading h2,.apex-collections-heading h2,.apex-premium h2{font-size:clamp(2.7rem,5vw,5.1rem);line-height:.95;letter-spacing:-.07em}
+.apex-strip-heading h2 i,.apex-collections-heading h2 i,.apex-premium h2 i{font-style:normal;color:#6f91d4}
+.apex-strip-controls{display:flex;gap:8px}
+.apex-strip-controls button{width:43px;height:43px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#b9c9e6;transition:background .2s,border .2s}
+.apex-strip-controls button:hover{background:#2f6bff;border-color:#2f6bff}
+.apex-machine-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.apex-machine-list button{position:relative;display:grid;grid-template-columns:32px 1fr 16px;grid-template-rows:auto auto;gap:7px 10px;text-align:left;padding:22px 14px;border-right:1px solid rgba(255,255,255,.09);color:#8794aa;transition:background .2s}
+.apex-machine-list button:last-child{border:0}
+.apex-machine-list button.active,.apex-machine-list button:hover{background:linear-gradient(130deg,rgba(47,107,255,.13),transparent)}
+.apex-machine-number{grid-row:1/3;color:#4f75c4;font-size:10px;padding-top:2px}
+.apex-machine-name{color:#e7edf8;font-size:12px;font-weight:700}
+.apex-machine-type{grid-column:2;color:#697993;font-size:9px}
+.apex-machine-list button>svg{grid-column:3;grid-row:1/3;align-self:center;color:#7397e8}
+.apex-premium{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:center;max-width:none;padding-left:max(22px,calc((100vw - 1240px)/2));padding-right:max(22px,calc((100vw - 1240px)/2));background:radial-gradient(ellipse at 78% 45%,rgba(37,71,130,.18),transparent 40%),#090d14;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.apex-premium-copy>p{max-width:360px;margin:25px 0 28px;color:#8f9db3;font-size:13px;line-height:2}
+.apex-outline-cta{background:transparent;border:1px solid rgba(132,166,234,.4);box-shadow:none;color:#d8e4fa}
+.apex-outline-cta:hover{background:rgba(47,107,255,.13)}
+.apex-feature-product{position:relative;min-height:510px;padding:25px 28px;border:1px solid rgba(159,184,229,.15);border-radius:10px;background:linear-gradient(145deg,rgba(27,39,61,.64),rgba(7,11,18,.92));box-shadow:0 30px 90px rgba(0,0,0,.32);overflow:hidden}
+.apex-product-top,.apex-product-bottom{display:flex;align-items:center;justify-content:space-between}
+.apex-product-top>span,.apex-product-bottom span{color:#7386a8;font-size:8px;letter-spacing:.19em;font-weight:800}
+.apex-product-top button{width:36px;height:36px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#b8c6df}
+.apex-product-top button.saved{color:#ff5d83;border-color:rgba(255,93,131,.5)}
+.apex-watch-art{position:relative;height:330px;display:grid;place-items:center;isolation:isolate}
+.apex-watch-art:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,rgba(74,112,182,.18),transparent 68%);z-index:-1}
+.watch-strap{position:absolute;left:calc(50% - 45px);width:90px;height:130px;background:repeating-linear-gradient(90deg,#161d29 0 7px,#252f40 8px 10px);border:1px solid #65718a;box-shadow:inset 0 0 18px #05080d}
+.watch-strap-top{top:12px;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.watch-strap-bottom{bottom:8px;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.watch-case{position:relative;z-index:2;width:220px;height:220px;border-radius:50%;padding:12px;background:linear-gradient(140deg,#f0f3f8,#6d7788 28%,#252d3b 52%,#b4bdcb 75%,#353e4d);box-shadow:0 25px 50px rgba(0,0,0,.65),inset 0 0 0 3px #1c2534}
+.watch-bezel{width:100%;height:100%;padding:9px;border-radius:50%;background:linear-gradient(140deg,#303d52,#090d15 55%,#8d9ab0)}
+.watch-face{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid #6f7e97;background:radial-gradient(circle at 35% 25%,#26364d,#080d16 65%);box-shadow:inset 0 0 22px #000}
+.watch-face>b{position:absolute;top:24%;left:0;right:0;text-align:center;color:#d9e2f1;font-size:11px;letter-spacing:.24em}
+.watch-face>small{position:absolute;top:34%;left:0;right:0;text-align:center;color:#8292ad;font-size:5px;letter-spacing:.2em}
+.watch-marker{position:absolute;width:2px;height:9px;background:#dce7fa;left:calc(50% - 1px);top:7%;transform-origin:1px 85px}
+.marker-3{transform:rotate(90deg)}.marker-6{transform:rotate(180deg)}.marker-9{transform:rotate(270deg)}
+.watch-hand{position:absolute;left:50%;bottom:50%;width:2px;border-radius:2px;background:#e6edf9;transform-origin:50% 100%}
+.hand-hour{height:39px;transform:rotate(38deg)}.hand-minute{height:59px;transform:rotate(135deg)}.hand-second{height:66px;width:1px;background:#ff477c;transform:rotate(205deg)}
+.watch-subdial{position:absolute;width:27px;height:27px;border:1px solid rgba(165,186,222,.55);border-radius:50%;top:47%;left:20%}
+.subdial-right{left:auto;right:20%}.subdial-bottom{top:auto;bottom:13%;left:calc(50% - 13px)}
+.watch-crown{position:absolute;z-index:1;right:calc(50% - 122px);top:calc(50% - 13px);width:20px;height:26px;border-radius:3px;background:repeating-linear-gradient(0deg,#78869d 0 2px,#242d3c 3px 4px);border:1px solid #9ba8bb}
+.apex-product-bottom{padding-top:13px;border-top:1px solid rgba(255,255,255,.1);gap:20px}
+.apex-product-bottom h3{font-size:22px;letter-spacing:-.04em;margin:8px 0}
+.apex-product-bottom p{font-size:10px;color:#8190a8}
+.apex-product-price{font-size:18px;font-weight:800;color:#e7efff}
+.apex-product-link{display:flex;justify-content:space-between;align-items:center;margin-top:19px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1);color:#89a9f6;font-size:8px;letter-spacing:.18em;font-weight:800}
+.apex-proof{display:grid;grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto;padding:55px 25px;border-bottom:1px solid rgba(255,255,255,.1)}
+.apex-proof>div{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;gap:4px 12px;padding:5px 25px;border-right:1px solid rgba(255,255,255,.09)}
+.apex-proof>div:last-child{border:0}
+.apex-proof svg{grid-row:1/3;width:19px;color:#7197f1}
+.apex-proof strong{font-size:23px;line-height:1;color:#eaf0fc}
+.apex-proof span{font-size:8px;letter-spacing:.14em;color:#72819a}
+.apex-collections-heading>a{display:flex;align-items:center;gap:10px;color:#91a9d8;font-size:9px;letter-spacing:.15em;font-weight:800}
+.apex-collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.apex-collection-card{position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;padding:23px;border:1px solid rgba(255,255,255,.1);border-radius:7px;background:linear-gradient(145deg,#111a29,#080c13);overflow:hidden;transition:transform .3s,border-color .3s}
+.apex-collection-card:hover{transform:translateY(-5px);border-color:rgba(104,149,242,.5)}
+.apex-collection-card>span{position:relative;z-index:2;color:#7187ac;font-size:8px;letter-spacing:.2em}
+.apex-collection-art{position:absolute;inset:25px 0 85px;display:grid;place-items:center;opacity:.75}
+.apex-collection-art div{position:absolute;width:170px;height:170px;border:1px solid rgba(111,151,226,.23);border-radius:50%;transform:rotateX(65deg)}
+.apex-collection-art div:nth-child(2){width:130px;height:130px;border-color:rgba(111,151,226,.35);transform:rotateY(65deg)}
+.apex-collection-art div:nth-child(3){width:70px;height:70px;border-color:rgba(111,151,226,.55);box-shadow:0 0 50px rgba(47,107,255,.12)}
+.collection-2 .apex-collection-art div{border-radius:4px;transform:rotate(35deg) skew(-15deg);width:160px;height:110px;background:repeating-linear-gradient(45deg,rgba(85,109,147,.1) 0 4px,transparent 4px 9px)}
+.collection-2 .apex-collection-art div:nth-child(2){width:120px;height:80px}.collection-2 .apex-collection-art div:nth-child(3){width:80px;height:50px}
+.collection-3 .apex-collection-art div{width:170px;height:90px;border-radius:50% 50% 12% 12%;transform:perspective(150px) rotateX(55deg);border-color:rgba(255,76,125,.25)}
+.collection-3 .apex-collection-art div:nth-child(2){width:120px;height:60px}.collection-3 .apex-collection-art div:nth-child(3){width:70px;height:30px}
+.apex-collection-card-bottom{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.apex-collection-card-bottom small{color:#6886c6;font-size:8px;letter-spacing:.16em}
+.apex-collection-card-bottom h3{font-size:21px;line-height:1.1;margin:8px 0}
+.apex-collection-card-bottom p{font-size:10px;color:#8997ac}
+.apex-collection-card-bottom>svg{color:#90aef2;flex-shrink:0}
+.apex-footer{max-width:1240px;margin:0 auto;padding:55px 25px 110px;border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:20px}
+.apex-footer-logo{font-size:28px;font-weight:900;letter-spacing:.14em}.apex-footer-logo span{font-size:9px;vertical-align:top;color:#7699ef}
+.apex-footer>p{font-size:8px;letter-spacing:.19em;color:#65748c}
+.apex-footer>div{display:flex;justify-content:flex-end;gap:18px}.apex-footer>div a,.apex-footer>small{font-size:8px;letter-spacing:.14em;color:#8593aa}
+.apex-footer>small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding-top:18px}
+.apex-bottom-bar{position:fixed;z-index:40;left:50%;bottom:13px;transform:translateX(-50%);width:min(1120px,calc(100% - 28px));height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border:1px solid rgba(155,183,235,.2);border-radius:6px;background:rgba(8,13,22,.88);backdrop-filter:blur(22px);box-shadow:0 14px 60px rgba(0,0,0,.55)}
+.apex-bottom-brand{display:flex;align-items:center;gap:10px}.apex-bottom-mark{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(122,162,255,.5);color:#8eafff;font-size:15px;font-weight:900}
+.apex-bottom-brand b,.apex-bottom-brand small{display:block}.apex-bottom-brand b{font-size:9px;letter-spacing:.16em}.apex-bottom-brand small{font-size:7px;letter-spacing:.13em;color:#71809a;margin-top:3px}
+.apex-bottom-center{display:flex;align-items:center;gap:9px;color:#76869f;font-size:8px;letter-spacing:.13em}.apex-bottom-center b{color:#d5e0f5;font-size:8px}
+.apex-live-dot{width:6px;height:6px;border-radius:50%;background:#5b93ff;box-shadow:0 0 12px #397aff}
+.apex-bottom-cta{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#2f6bff;color:#fff;font-size:8px;letter-spacing:.12em;font-weight:800}
+@media(max-width:1050px){.apex-hero-copy{top:20%;width:34vw}.apex-car-stage{left:27%;right:7%;top:23%;bottom:16%}.apex-paint-panel{top:auto;bottom:17%;right:4%;width:155px}.apex-car-spec{bottom:9%}.apex-premium{gap:5%}.apex-machine-list{grid-template-columns:repeat(2,1fr)}.apex-machine-list button:nth-child(2){border-right:0}.apex-machine-list button:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.09)}}
+@media(max-width:700px){.apex-hero{height:auto;min-height:900px;max-height:none;padding:25px 20px 85px}.apex-hero-topline span:last-child{display:none}.apex-hero-copy{position:relative;left:auto;top:auto;width:100%;margin-top:75px}.apex-hero-copy h1{font-size:clamp(4rem,17vw,6.3rem)}.apex-hero-description{margin-top:18px;font-size:12px}.apex-hero-index{margin-top:25px}.apex-car-stage{left:-5%;right:-5%;top:390px;bottom:235px}.apex-car-image{inset:8% 0 8%}.apex-stage-caption{left:13%;right:13%;top:0}.apex-stage-orbit.orbit-a{width:95vw}.apex-stage-orbit.orbit-b{width:110vw}.apex-image-watermark{font-size:230px;right:14%;top:5%}.apex-car-spec{right:12%;bottom:7%;font-size:7px}.apex-paint-panel{top:auto;bottom:75px;left:20px;right:20px;width:auto;padding:13px 15px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px}.apex-panel-heading{grid-column:1/-1}.apex-paint-panel>p{margin:2px 0}.apex-paint-list{grid-column:1/-1;margin:4px 0}.apex-paint-panel>strong{grid-column:1}.apex-panel-divider{display:none}.apex-panel-label,.apex-model-name,.apex-model-price,.apex-panel-next{display:none}.apex-hero-bottom{left:20px;right:20px;bottom:24px;font-size:7px}.apex-hero-bottom span:nth-child(2){display:none}.apex-machine-strip,.apex-premium,.apex-collections{padding:70px 20px}.apex-strip-heading,.apex-collections-heading{align-items:flex-end}.apex-strip-heading h2,.apex-collections-heading h2,.apex-premium h2{font-size:clamp(2.5rem,11vw,4rem)}.apex-machine-list{grid-template-columns:1fr}.apex-machine-list button{border-right:0;border-bottom:1px solid rgba(255,255,255,.08);padding:17px 10px}.apex-machine-list button:last-child{border-bottom:0}.apex-premium{grid-template-columns:1fr;gap:40px}.apex-feature-product{min-height:460px;padding:20px}.apex-watch-art{height:290px}.watch-case{width:190px;height:190px}.watch-strap{height:112px;width:78px;left:calc(50% - 39px)}.apex-proof{grid-template-columns:repeat(2,1fr);padding:35px 12px;row-gap:25px}.apex-proof>div{padding:5px 12px}.apex-proof>div:nth-child(2){border-right:0}.apex-proof strong{font-size:19px}.apex-proof span{font-size:7px}.apex-collection-grid{grid-template-columns:1fr}.apex-collection-card{min-height:270px}.apex-collections-heading>a{font-size:7px;white-space:nowrap}.apex-footer{grid-template-columns:1fr 1fr;padding:40px 20px 110px}.apex-footer>p{grid-column:1/-1;grid-row:2}.apex-footer>div{grid-column:1/-1;justify-content:flex-start}.apex-footer>small{grid-row:4}.apex-bottom-bar{height:54px;bottom:8px;padding:0 10px}.apex-bottom-center{display:none}.apex-bottom-brand b{font-size:8px}.apex-bottom-brand small{font-size:6px}.apex-bottom-cta{font-size:7px;padding:10px}.apex-machine-list button.active{border-left:2px solid #397aff}}
+@media(prefers-reduced-motion:reduce){.apex-collection-card,.apex-primary-cta{transition:none}}
