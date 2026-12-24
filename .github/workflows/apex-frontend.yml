@@ -1,0 +1,28 @@
+name: APEX frontend checks
+
+on:
+  push:
+    branches:
+      - work/apex-reference-redesign
+    paths:
+      - "project/apex-frontend/**"
+      - ".github/workflows/apex-frontend.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project/apex-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: project/apex-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
