@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Heart, Menu, Search, ShoppingCart, Sun, UserRound, X } from "lucide-react";
+import { Heart, Menu, ShoppingCart, Sun, UserRound, X } from "lucide-react";
 import { LiveSearch } from "@/components/LiveSearch";
 
 const items = [
