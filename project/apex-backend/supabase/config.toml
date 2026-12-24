@@ -1,0 +1,29 @@
+project_id = "apex"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
+
+[auth]
+enable_signup = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+secure_password_change = true
+max_frequency = "1m"
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[functions.create-order]
+verify_jwt = true
+[functions.validate-coupon]
+verify_jwt = true
+[functions.admin-analytics]
+verify_jwt = true
