@@ -3,8 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Heart, Pause, Play, Search, ShoppingCart, Sun, Volume2 } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Heart, Pause, Play, ShoppingCart, Volume2 } from "lucide-react";
 import { demoCars } from "@/lib/demo-cars";
 
 const paints = [
@@ -29,7 +28,6 @@ export default function Home() {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const selectedCar = demoCars[activeCar % demoCars.length];
-  const price = useMemo(() => "$" + selectedCar.price.toLocaleString("en-US"), [selectedCar.price]);
 
   const moveCar = (step: number) => setActiveCar((current) => (current + step + garage.length) % garage.length);
 
@@ -40,7 +38,7 @@ export default function Home() {
         <div className="ref-hero-shade" />
         <div className="ref-moon" />
         <div className="ref-hero-content">
-          <p className="ref-kicker">// AUTOMOTIVE LIFESTYLE</p>
+          <p className="ref-kicker">{"//"} AUTOMOTIVE LIFESTYLE</p>
           <h1>ENGINEERED<br /><i>FOR THE</i><br /><em>OBSESSED.</em></h1>
           <p className="ref-intro">More than a store. A lifestyle for true automotive enthusiasts.<br />Premium cars, iconic brands, and exclusive accessories.</p>
           <div className="ref-hero-actions">
@@ -80,20 +78,20 @@ export default function Home() {
       <section className="ref-premium">
         <div className="ref-premium-art"><Image src="/cars/apex-velocity-gt.png" alt="Dark performance car detail" fill sizes="65vw" /></div>
         <div className="ref-premium-copy">
-          <span className="ref-section-kicker">// THE APEX EDIT</span>
+          <span className="ref-section-kicker">{"//"} THE APEX EDIT</span>
           <h2>PREMIUM<br />COLLECTION</h2>
-          <p>Exclusive selection of the world's most iconic automotive masterpieces.</p>
+          <p>Exclusive selection of the world&apos;s most iconic automotive masterpieces.</p>
           <Link href="/products" className="ref-outline-button">View All Collection <ChevronRight size={17} /></Link>
         </div>
         <article className="ref-watch-card">
-          <div className="ref-watch-copy"><span>// LIMITED EDITION</span><h3>APEX Heritage<br />Chronograph</h3><p>A tribute to automotive excellence.</p><strong>$12,999 <del>$15,999</del></strong><div className="ref-watch-actions"><Link href="/products?category=motorsport-watches">Add to Cart <ShoppingCart size={14} /></Link><button aria-label="Save watch" onClick={() => setSaved(!saved)}><Heart size={16} fill={saved ? "currentColor" : "none"} /></button></div></div>
+          <div className="ref-watch-copy"><span>{"//"} LIMITED EDITION</span><h3>APEX Heritage<br />Chronograph</h3><p>A tribute to automotive excellence.</p><strong>$12,999 <del>$15,999</del></strong><div className="ref-watch-actions"><Link href="/products?category=motorsport-watches">Add to Cart <ShoppingCart size={14} /></Link><button aria-label="Save watch" onClick={() => setSaved(!saved)}><Heart size={16} fill={saved ? "currentColor" : "none"} /></button></div></div>
           <div className="ref-watch-visual"><div className="ref-watch-strap" /><div className="ref-watch-dial"><span>APEX</span><i /><b>12</b><small>CHRONOGRAPH</small></div></div>
         </article>
         <div className="ref-trust-list"><div><b>🏆</b><span><strong>20+</strong><small>Premium Brands</small></span></div><div><b>◇</b><span><strong>100%</strong><small>Authentic Products</small></span></div><div><b>◉</b><span><strong>24/7</strong><small>Support</small></span></div></div>
       </section>
 
       <section className="ref-more">
-        <div><span className="ref-section-kicker">// CURATED FOR THE DRIVE</span><h2>Objects for the<br /><i>obsessed.</i></h2></div>
+        <div><span className="ref-section-kicker">{"//"} CURATED FOR THE DRIVE</span><h2>Objects for the<br /><i>obsessed.</i></h2></div>
         <Link href="/products">Explore all objects <ArrowRight size={16} /></Link>
       </section>
 
