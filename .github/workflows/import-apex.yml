@@ -1,0 +1,42 @@
+name: Import APEX source
+on:
+  push:
+    branches:
+      - work/apex-reference-redesign
+    paths:
+      - .github/workflows/import-apex.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/apex-reference-redesign
+      - name: Extract uploaded project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/apex-archive project
+          unzip -q APEX-demo-updated.zip -d /tmp/apex-archive
+          echo "Archive contents:"
+          find /tmp/apex-archive -maxdepth 4 -type f | sort | head -250
+          if [ -d /tmp/apex-archive/carx ]; then
+            cp -a /tmp/apex-archive/carx/. project/
+          else
+            cp -a /tmp/apex-archive/. project/
+          fi
+          echo "Imported file count:"
+          find project -type f | wc -l
+          echo "Package manifests:"
+          find project -name package.json -not -path '*/node_modules/*' -print
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project
+          if ! git diff --cached --quiet; then
+            git commit -m "Import uploaded APEX project source"
+            git push origin work/apex-reference-redesign
+          fi
