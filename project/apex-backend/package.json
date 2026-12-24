@@ -1,0 +1,13 @@
+{
+  "name": "apex-backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Supabase backend infrastructure for APEX premium automotive commerce",
+  "scripts": {
+    "check:files": "node scripts/check-files.mjs",
+    "test": "npm run check:files && deno check supabase/functions/create-order/index.ts supabase/functions/validate-coupon/index.ts supabase/functions/admin-analytics/index.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

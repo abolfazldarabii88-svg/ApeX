@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2200" viewBox="0 0 1600 2200">
+  <defs>
+    <radialGradient id="night" cx="72%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#0a1b3d" />
+      <stop offset="48%" stop-color="#05070a" />
+      <stop offset="100%" stop-color="#030406" />
+    </radialGradient>
+    <radialGradient id="heat" cx="18%" cy="82%" r="65%">
+      <stop offset="0%" stop-color="#ff2e88" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ff2e88" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b4bd8" />
+      <stop offset="55%" stop-color="#2f6bff" />
+      <stop offset="100%" stop-color="#7aa2ff" />
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.035" />
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.055" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="2200" fill="url(#night)" />
+  <rect width="1600" height="2200" fill="url(#heat)" />
+  <rect width="1600" height="2200" fill="url(#grid)" />
+
+  <g opacity="0.9">
+    <circle cx="1240" cy="760" r="520" fill="none" stroke="url(#blue)" stroke-width="1.5" opacity="0.34" />
+    <circle cx="1240" cy="760" r="470" fill="none" stroke="#2f6bff" stroke-width="1" opacity="0.18" />
+    <circle cx="1240" cy="760" r="420" fill="none" stroke="#2f6bff" stroke-width="1" opacity="0.12" />
+    <path d="M 720 760 A 520 520 0 0 1 1240 240" fill="none" stroke="#7aa2ff" stroke-width="2" opacity="0.35" />
+  </g>
+
+  <g stroke="#ffffff" opacity="0.16" stroke-width="1">
+    <path d="M 0 1450 H 1600" />
+    <path d="M 0 1452 H 1600" opacity="0.35" />
+    <path d="M 120 1320 V 1780" opacity="0.35" />
+    <path d="M 1480 1320 V 1780" opacity="0.35" />
+  </g>
+
+  <g stroke="#7aa2ff" opacity="0.22" stroke-width="1">
+    <path d="M 120 1580 H 1480" />
+    <path d="M 120 1600 H 1480" opacity="0.5" />
+    <path d="M 220 1660 H 1380" opacity="0.4" />
+  </g>
+
+  <g stroke="#ff2e88" opacity="0.72" stroke-width="2">
+    <path d="M 90 1900 C 420 1660 1090 1510 1510 1240" fill="none" />
+    <path d="M 90 1916 C 420 1676 1090 1526 1510 1256" fill="none" opacity="0.35" />
+  </g>
+
+  <g stroke="#ffffff" opacity="0.18" stroke-width="1">
+    <path d="M 240 1260 H 420" />
+    <path d="M 1240 1260 H 1420" />
+    <path d="M 240 1300 H 340" />
+    <path d="M 1300 1300 H 1420" />
+  </g>
+
+  <g>
+    <path d="M 200 1620 C 300 1520 440 1470 610 1450 L 790 1410 C 880 1380 980 1380 1070 1410 L 1280 1450 C 1430 1480 1510 1550 1540 1660 L 1540 1730 L 180 1730 Z" fill="#070b11" stroke="url(#blue)" stroke-width="2" />
+    <path d="M 300 1580 C 430 1510 610 1480 800 1460 L 1010 1480 C 1190 1510 1370 1570 1470 1650" fill="none" stroke="#ff2e88" stroke-width="2.5" opacity="0.85" />
+    <path d="M 330 1560 C 470 1500 650 1475 840 1460" fill="none" stroke="#7aa2ff" stroke-width="1" opacity="0.55" />
+    <path d="M 760 1410 L 820 1510 L 900 1510 L 950 1410" fill="#0a1018" stroke="#2f6bff" stroke-width="1.5" />
+    <path d="M 820 1510 L 820 1600" stroke="#2f6bff" stroke-width="1" opacity="0.6" />
+    <path d="M 900 1510 L 900 1600" stroke="#2f6bff" stroke-width="1" opacity="0.6" />
+  </g>
+
+  <g>
+    <circle cx="520" cy="1680" r="118" fill="#070b11" stroke="#2f6bff" stroke-width="2" />
+    <circle cx="520" cy="1680" r="82" fill="none" stroke="#7aa2ff" stroke-width="1" opacity="0.55" />
+    <circle cx="520" cy="1680" r="46" fill="none" stroke="#ff2e88" stroke-width="1.5" opacity="0.8" />
+    <circle cx="1260" cy="1680" r="118" fill="#070b11" stroke="#2f6bff" stroke-width="2" />
+    <circle cx="1260" cy="1680" r="82" fill="none" stroke="#7aa2ff" stroke-width="1" opacity="0.55" />
+    <circle cx="1260" cy="1680" r="46" fill="none" stroke="#ff2e88" stroke-width="1.5" opacity="0.8" />
+    <path d="M 402 1680 A 118 118 0 0 1 638 1680" fill="none" stroke="#ff2e88" stroke-width="1" opacity="0.35" stroke-dasharray="4 8" />
+    <path d="M 1142 1680 A 118 118 0 0 1 1378 1680" fill="none" stroke="#ff2e88" stroke-width="1" opacity="0.35" stroke-dasharray="4 8" />
+  </g>
+
+  <g stroke="#7aa2ff" opacity="0.2" stroke-width="1">
+    <path d="M 180 1220 H 340" />
+    <path d="M 1260 1220 H 1420" />
+    <path d="M 180 1240 H 260" />
+    <path d="M 1340 1240 H 1420" />
+  </g>
+
+  <g font-family="Work Sans, Arial, sans-serif" fill="#aab4c8">
+    <text x="90" y="100" font-size="18" letter-spacing="3">APEX / ATELIER</text>
+    <text x="1510" y="100" font-size="18" letter-spacing="3" text-anchor="end">NIGHT LAP / STUDY 01</text>
+    <text x="90" y="2240" font-size="14" letter-spacing="2">MESH / JETBLACK</text>
+    <text x="1510" y="2240" font-size="14" letter-spacing="2" text-anchor="end">1:1 SCALE</text>
+  </g>
+
+  <g font-family="Tektur, Work Sans, Arial, sans-serif" fill="#f5f6f8">
+    <text x="90" y="2020" font-size="108" letter-spacing="-3">BEYOND THE LINE</text>
+  </g>
+
+  <g font-family="Work Sans, Arial, sans-serif" fill="#7aa2ff">
+    <text x="90" y="2088" font-size="22" letter-spacing="1.5">A STUDY IN LOW-SPEED LIGHT AND HARD EDGES</text>
+  </g>
+
+  <g fill="#ff2e88">
+    <circle cx="90" cy="1960" r="6" />
+    <circle cx="1510" cy="1960" r="6" />
+  </g>
+
+  <rect width="1600" height="2200" filter="url(#grain)" opacity="0.65" />
+</svg>
