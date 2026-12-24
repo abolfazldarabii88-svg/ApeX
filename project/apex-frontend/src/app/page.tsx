@@ -16,10 +16,10 @@ const paints = [
 ];
 
 const garage = [
-  { name: "Porsche 911 GT3 RS", price: "$289,000", brand: "PORSCHE", filter: "none" },
-  { name: "BMW M4 Competition", price: "$142,000", brand: "BMW", filter: "grayscale(1) brightness(1.35)" },
-  { name: "Mercedes-AMG GT R", price: "$195,000", brand: "MERCEDES-AMG", filter: "hue-rotate(190deg) saturate(1.4)" },
-  { name: "Ferrari 296 GTB", price: "$310,000", brand: "FERRARI", filter: "hue-rotate(285deg) saturate(1.5)" },
+  { name: "Porsche 911 GT3 RS", price: "$289,000", brand: "PORSCHE", filter: "none", image: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/63077090134965.5e0ed24dec176.jpg" },
+  { name: "BMW M4 Competition", price: "$142,000", brand: "BMW", filter: "none", image: "https://pub-2581946c35634f46958be8b522976200.r2.dev/2026-BMW-M4-Competition-Coupe-DSP-Alpine-White-300.webp" },
+  { name: "Mercedes-AMG GT R", price: "$195,000", brand: "MERCEDES-AMG", filter: "none", image: "https://cdn.prod.website-files.com/654458bd0563b651a567ba57/685228e6cc7bbfe9dfd6e8ce_AMG%20GTR%20Blue%20-1.jpg" },
+  { name: "Ferrari 296 GTB", price: "$310,000", brand: "FERRARI", filter: "none", image: "https://editorial.pxcrush.net/carsales/general/editorial/ferrari-296-gtb-review-03.jpg?height=725&pxc_method=crop&width=1087" },
 ];
 
 export default function Home() {
@@ -50,7 +50,7 @@ export default function Home() {
         </div>
 
         <div className="ref-car-main" aria-label="Featured performance car">
-          <Image src="/cars/apex-velocity-gt.png" alt="APEX performance sports car" fill priority sizes="(max-width: 900px) 100vw, 72vw" className="ref-main-car-image" style={{ filter: paints[paint].filter }} />
+          <Image src={garage[0].image} alt="Black Porsche 911 GT3 RS on a wet track" fill priority unoptimized sizes="(max-width: 900px) 100vw, 72vw" className="ref-main-car-image" style={{ filter: paints[paint].filter }} />
         </div>
 
         <aside className="ref-color-card">
@@ -59,7 +59,7 @@ export default function Home() {
             {paints.map((item, index) => <button key={item.name} aria-label={item.name} title={item.name} className={paint === index ? "is-selected" : ""} onClick={() => setPaint(index)} style={{ background: item.color }} />)}
           </div>
           <div className="ref-color-car">
-            <Image src="/cars/apex-velocity-gt.png" alt="Car color preview" fill sizes="220px" style={{ filter: paints[paint].filter }} />
+            <Image src={garage[0].image} alt="Porsche color preview" fill unoptimized sizes="220px" style={{ filter: paints[paint].filter }} />
           </div>
           <div className="ref-color-foot"><span>{paints[paint].name}</span><ArrowRight size={16} /></div>
         </aside>
@@ -68,7 +68,7 @@ export default function Home() {
           <button className="ref-circle-arrow" aria-label="Previous car" onClick={() => moveCar(-1)}><ChevronLeft /></button>
           <div className="ref-garage-items">
             {garage.map((car, index) => <button key={car.name} onClick={() => { setActiveCar(index); setPaint(0); }} className={activeCar === index ? "ref-garage-item active" : "ref-garage-item"}>
-              <span className="ref-garage-thumb"><Image src="/cars/apex-velocity-gt.png" alt="" fill sizes="220px" style={{ filter: car.filter }} /></span>
+              <span className="ref-garage-thumb"><Image src={car.image} alt={car.name} fill unoptimized sizes="220px" style={{ filter: car.filter }} /></span>
               <span className="ref-garage-name">{car.name}</span><b>{car.price}</b>
             </button>)}
           </div>
