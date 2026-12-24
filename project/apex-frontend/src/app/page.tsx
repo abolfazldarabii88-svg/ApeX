@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Gauge, Heart, Play, ShieldCheck, ShoppingBag, Sparkles, Truck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Gauge, Heart, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { demoCars } from "@/lib/demo-cars";
 
 const paints = [
