@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Pause, Play, ShoppingCart, Volume2 } from "lucide-react";
@@ -27,7 +27,6 @@ export default function Home() {
   const [saved, setSaved] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
-  const selectedCar = demoCars[activeCar % demoCars.length];
 
   const moveCar = (step: number) => setActiveCar((current) => (current + step + garage.length) % garage.length);
 
