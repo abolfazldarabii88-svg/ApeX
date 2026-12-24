@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Heart, Home, Menu, Pause, Play, Search, ShoppingCart, Sun, UserRound, Volume2, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Heart, Pause, Play, ShoppingCart, Volume2 } from "lucide-react";
 
 const cars = [
   { name: "Porsche 911 GT3 RS", price: "$289,000", image: "/cars/apex-velocity-gt.png", tone: "dark" },
@@ -14,24 +14,11 @@ const cars = [
 const colors = [{name:"Midnight Black",hex:"#08090c"},{name:"Arctic White",hex:"#f2f2f2"},{name:"Racing Red",hex:"#d7192d"},{name:"Apex Blue",hex:"#1764c7"},{name:"Signal Yellow",hex:"#e9ad19"}];
 
 export default function Home() {
-  const [active,setActive]=useState(0), [color,setColor]=useState(0), [liked,setLiked]=useState(false), [playing,setPlaying]=useState(false), [menu,setMenu]=useState(false);
+  const [active,setActive]=useState(0), [color,setColor]=useState(0), [liked,setLiked]=useState(false), [playing,setPlaying]=useState(false);
   const next=(n:number)=>setActive(v=>(v+n+cars.length)%cars.length);
   return <div className="apex-ref-home">
     <section className="apex-stage">
       <div className="apex-scene" aria-hidden="true"><div className="scene-sky"/><div className="scene-moon"/><div className="scene-architecture"/><div className="scene-floor"/></div>
-      <header className="apex-header">
-        <Link href="/" className="apex-brand">APE<span>X</span></Link>
-        <nav className="apex-nav">
-          <Link className="nav-active" href="/"><Home size={14}/>Home</Link>
-          <Link href="/cars">Shop <ChevronDown size={13}/></Link>
-          <Link href="/products">Collections <ChevronDown size={13}/></Link>
-          <Link href="/about">About</Link><Link href="/admin">Dashboard</Link><Link href="/contact">Contact</Link>
-        </nav>
-        <div className="apex-search"><Search size={17}/><span>Search for cars, accessories...</span><kbd>Ctrl K</kbd></div>
-        <div className="apex-actions"><button aria-label="Theme"><Sun/></button><Link href="/wishlist" aria-label="Wishlist"><Heart/></Link><Link href="/cart" className="cart-action" aria-label="Cart"><ShoppingCart/><i>2</i></Link><Link href="/auth" className="avatar"><UserRound/></Link></div>
-        <button className="apex-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X/>:<Menu/>}</button>
-        {menu&&<nav className="apex-mobile-menu">{["Home","Shop","Collections","About","Dashboard","Contact"].map((x,i)=><Link key={x} href={["/","/cars","/products","/about","/admin","/contact"][i]} onClick={()=>setMenu(false)}>{x}</Link>)}</nav>}
-      </header>
       <div className="apex-hero-copy">
         <p className="eyebrow">// AUTOMOTIVE LIFESTYLE</p>
         <h1>ENGINEERED<br/><i>FOR THE</i><br/><em>OBSESSED.</em></h1>
