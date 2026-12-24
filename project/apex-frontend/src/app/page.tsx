@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Pause, Play, ShoppingCart, Volume2 } from "lucide-react";
-import { demoCars } from "@/lib/demo-cars";
 
 const paints = [
   { name: "Midnight Black", color: "#08090c", filter: "none" },
@@ -47,7 +46,7 @@ export default function Home() {
         </div>
 
         <div className="ref-car-main" aria-label="Featured performance car">
-          <Image src={garage[0].image} alt="Black Porsche 911 GT3 RS on a wet track" fill priority unoptimized sizes="(max-width: 900px) 100vw, 72vw" className="ref-main-car-image" style={{ filter: paints[paint].filter }} />
+          <Image src={garage[activeCar].image} alt={garage[activeCar].name} fill priority unoptimized sizes="(max-width: 900px) 100vw, 72vw" className="ref-main-car-image" style={{ filter: paints[paint].filter }} />
         </div>
 
         <aside className="ref-color-card">
@@ -56,7 +55,7 @@ export default function Home() {
             {paints.map((item, index) => <button key={item.name} aria-label={item.name} title={item.name} className={paint === index ? "is-selected" : ""} onClick={() => setPaint(index)} style={{ background: item.color }} />)}
           </div>
           <div className="ref-color-car">
-            <Image src={garage[0].image} alt="Porsche color preview" fill unoptimized sizes="220px" style={{ filter: paints[paint].filter }} />
+            <Image src={garage[activeCar].image} alt={`${garage[activeCar].name} color preview`} fill unoptimized sizes="220px" style={{ filter: paints[paint].filter }} />
           </div>
           <div className="ref-color-foot"><span>{paints[paint].name}</span><ArrowRight size={16} /></div>
         </aside>
