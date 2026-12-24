@@ -1,0 +1,13 @@
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+body { background: radial-gradient(ellipse 60% 45% at 65% -5%, #ffffff1f, transparent), #050607 fixed; color: #eef0f3; }
+.apex-page { animation: apex-in 220ms var(--ease-out); }
+@keyframes apex-in { from { opacity: 0; } }
+.apex-page h1, .apex-page h2 { font-style: italic; text-transform: uppercase; letter-spacing: -0.02em; line-height: .95; }
+.apex-page h1 { font-size: clamp(3rem, 8vw, 8rem); }
+.apex-page section { padding-block: clamp(4rem, 9vw, 9rem); }
+.apex-page .raised { background: #ffffff0a; border: 1px solid #ffffff1a; border-radius: 2rem; backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 1px #ffffff2b, 0 30px 60px -20px #000c; }
+.apex-page img { filter: drop-shadow(0 24px 24px #0008); }
+.apex-page button, .apex-page a { transition: transform 140ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.apex-page button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .apex-page .raised:hover { border-color: #ff243466; } }
+@media (prefers-reduced-motion: reduce) { .apex-page { animation: none; } .apex-page button:active { transform: none; } }

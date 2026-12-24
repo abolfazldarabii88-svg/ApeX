@@ -1,0 +1,7 @@
+.apex-admin { padding-bottom: 6rem; }
+.apex-admin h1, .apex-admin h2 { font-style: italic; text-transform: uppercase; }
+.apex-admin input, .apex-admin textarea, .apex-admin select { border-radius: 1.25rem; border: 1px solid #ffffff2b; background-color: #ffffff0d; color: #fff; backdrop-filter: blur(20px); }
+.apex-admin input:focus-visible, .apex-admin textarea:focus-visible, .apex-admin select:focus-visible { outline: 2px solid #ff2434; outline-offset: 2px; }
+.apex-admin option { color: #000; }
+.apex-admin table { width: 100%; }
+.apex-admin tr { border-bottom: 1px solid #ffffff14; }
