@@ -3,106 +3,69 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Heart, Pause, Play, ShoppingCart, Volume2 } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Heart, Home, Menu, Pause, Play, Search, ShoppingCart, Sun, UserRound, Volume2, X } from "lucide-react";
 
-const paints = [
-  { name: "Midnight Black", color: "#08090c", filter: "none" },
-  { name: "Arctic White", color: "#f0f1f3", filter: "grayscale(1) brightness(1.7)" },
-  { name: "Racing Red", color: "#d80d25", filter: "hue-rotate(135deg) saturate(1.35)" },
-  { name: "Apex Blue", color: "#1761c9", filter: "hue-rotate(195deg) saturate(1.3)" },
-  { name: "Signal Yellow", color: "#f0b313", filter: "hue-rotate(285deg) saturate(1.45)" },
+const cars = [
+  { name: "Porsche 911 GT3 RS", price: "$289,000", image: "/cars/apex-velocity-gt.png", tone: "dark" },
+  { name: "BMW M4 Competition", price: "$142,000", image: "/cars/apex-velocity-gt.png", tone: "silver" },
+  { name: "Mercedes-AMG GT R", price: "$195,000", image: "/cars/apex-velocity-gt.png", tone: "blue" },
+  { name: "Ferrari 296 GTB", price: "$310,000", image: "/cars/apex-velocity-gt.png", tone: "red" },
 ];
-
-const garage = [
-  { name: "Porsche 911 GT3 RS", price: "$289,000", brand: "PORSCHE", filter: "none", image: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/63077090134965.5e0ed24dec176.jpg" },
-  { name: "BMW M4 Competition", price: "$142,000", brand: "BMW", filter: "none", image: "https://pub-2581946c35634f46958be8b522976200.r2.dev/2026-BMW-M4-Competition-Coupe-DSP-Alpine-White-300.webp" },
-  { name: "Mercedes-AMG GT R", price: "$195,000", brand: "MERCEDES-AMG", filter: "none", image: "https://cdn.prod.website-files.com/654458bd0563b651a567ba57/685228e6cc7bbfe9dfd6e8ce_AMG%20GTR%20Blue%20-1.jpg" },
-  { name: "Ferrari 296 GTB", price: "$310,000", brand: "FERRARI", filter: "none", image: "https://editorial.pxcrush.net/carsales/general/editorial/ferrari-296-gtb-review-03.jpg?height=725&pxc_method=crop&width=1087" },
-];
+const colors = [{name:"Midnight Black",hex:"#08090c"},{name:"Arctic White",hex:"#f2f2f2"},{name:"Racing Red",hex:"#d7192d"},{name:"Apex Blue",hex:"#1764c7"},{name:"Signal Yellow",hex:"#e9ad19"}];
 
 export default function Home() {
-  const [paint, setPaint] = useState(0);
-  const [activeCar, setActiveCar] = useState(0);
-  const [saved, setSaved] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-
-  const moveCar = (step: number) => setActiveCar((current) => (current + step + garage.length) % garage.length);
-
-  return (
-    <div className="apex-ref-home">
-      <section className="ref-hero">
-        <div className="ref-hero-photo" />
-        <div className="ref-hero-shade" />
-        <div className="ref-moon" />
-        <div className="ref-hero-content">
-          <p className="ref-kicker">{"//"} AUTOMOTIVE LIFESTYLE</p>
-          <h1>ENGINEERED<br /><i>FOR THE</i><br /><em>OBSESSED.</em></h1>
-          <p className="ref-intro">More than a store. A lifestyle for true automotive enthusiasts.<br />Premium cars, iconic brands, and exclusive accessories.</p>
-          <div className="ref-hero-actions">
-            <Link href="/cars" className="ref-red-button">Explore Collection <ArrowRight size={17} /></Link>
-            <Link href="/about" className="ref-video-button"><Play size={14} /> Watch Video <ChevronRight size={17} /></Link>
-          </div>
-        </div>
-
-        <div className="ref-car-main" aria-label="Featured performance car">
-          <Image src={garage[activeCar].image} alt={garage[activeCar].name} fill priority unoptimized sizes="(max-width: 900px) 100vw, 72vw" className="ref-main-car-image" style={{ filter: paints[paint].filter }} />
-        </div>
-
-        <aside className="ref-color-card">
-          <span className="ref-card-title">Choose Color</span>
-          <div className="ref-swatches">
-            {paints.map((item, index) => <button key={item.name} aria-label={item.name} title={item.name} className={paint === index ? "is-selected" : ""} onClick={() => setPaint(index)} style={{ background: item.color }} />)}
-          </div>
-          <div className="ref-color-car">
-            <Image src={garage[activeCar].image} alt={`${garage[activeCar].name} color preview`} fill unoptimized sizes="220px" style={{ filter: paints[paint].filter }} />
-          </div>
-          <div className="ref-color-foot"><span>{paints[paint].name}</span><ArrowRight size={16} /></div>
-        </aside>
-
-        <div className="ref-garage-carousel">
-          <button className="ref-circle-arrow" aria-label="Previous car" onClick={() => moveCar(-1)}><ChevronLeft /></button>
-          <div className="ref-garage-items">
-            {garage.map((car, index) => <button key={car.name} onClick={() => { setActiveCar(index); setPaint(0); }} className={activeCar === index ? "ref-garage-item active" : "ref-garage-item"}>
-              <span className="ref-garage-thumb"><Image src={car.image} alt={car.name} fill unoptimized sizes="220px" style={{ filter: car.filter }} /></span>
-              <span className="ref-garage-name">{car.name}</span><b>{car.price}</b>
-            </button>)}
-          </div>
-          <button className="ref-circle-arrow" aria-label="Next car" onClick={() => moveCar(1)}><ChevronRight /></button>
-        </div>
-        <div className="ref-carousel-dots"><i /><i /><i /></div>
-      </section>
-
-      <section className="ref-premium">
-        <div className="ref-premium-art"><Image src="/cars/apex-velocity-gt.png" alt="Dark performance car detail" fill sizes="65vw" /></div>
-        <div className="ref-premium-copy">
-          <span className="ref-section-kicker">{"//"} THE APEX EDIT</span>
-          <h2>PREMIUM<br />COLLECTION</h2>
-          <p>Exclusive selection of the world&apos;s most iconic automotive masterpieces.</p>
-          <Link href="/products" className="ref-outline-button">View All Collection <ChevronRight size={17} /></Link>
-        </div>
-        <article className="ref-watch-card">
-          <div className="ref-watch-copy"><span>{"//"} LIMITED EDITION</span><h3>APEX Heritage<br />Chronograph</h3><p>A tribute to automotive excellence.</p><strong>$12,999 <del>$15,999</del></strong><div className="ref-watch-actions"><Link href="/products?category=motorsport-watches">Add to Cart <ShoppingCart size={14} /></Link><button aria-label="Save watch" onClick={() => setSaved(!saved)}><Heart size={16} fill={saved ? "currentColor" : "none"} /></button></div></div>
-          <div className="ref-watch-visual"><div className="ref-watch-strap" /><div className="ref-watch-dial"><span>APEX</span><i /><b>12</b><small>CHRONOGRAPH</small></div></div>
-        </article>
-        <div className="ref-trust-list"><div><b>🏆</b><span><strong>20+</strong><small>Premium Brands</small></span></div><div><b>◇</b><span><strong>100%</strong><small>Authentic Products</small></span></div><div><b>◉</b><span><strong>24/7</strong><small>Support</small></span></div></div>
-      </section>
-
-      <section className="ref-more">
-        <div><span className="ref-section-kicker">{"//"} CURATED FOR THE DRIVE</span><h2>Objects for the<br /><i>obsessed.</i></h2></div>
-        <Link href="/products">Explore all objects <ArrowRight size={16} /></Link>
-      </section>
-
-      <footer className="ref-footer"><Link href="/">APEX<span>／</span></Link><p>THE ART OF MOTION. THE PURSUIT OF MORE.</p><div><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/admin">Dashboard</Link></div><small>© 2026 APEX AUTOMOTIVE LIFESTYLE</small></footer>
-
-      <div className="ref-player">
-        <button className="ref-player-play" aria-label={playing ? "Pause" : "Play"} onClick={() => setPlaying(!playing)}>{playing ? <Pause size={17} /> : <Play size={17} />}</button>
-        <button className="ref-player-small" aria-label={muted ? "Unmute" : "Volume"} onClick={() => setMuted(!muted)}><Volume2 size={15} /></button>
-        <span className="ref-track-name">{playing ? "APEX VIBES" : "APEX VIBES"} <i>—</i> Drive Forever</span>
-        <div className={playing ? "ref-wave is-playing" : "ref-wave"}>{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ height: (5 + ((i * 13) % 17)) + "px" }} />)}</div>
-        <span className="ref-player-time">00:42 <i>/</i> 03:18</span>
-        <button className="ref-player-up" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>⌃</button>
+  const [active,setActive]=useState(0), [color,setColor]=useState(0), [liked,setLiked]=useState(false), [playing,setPlaying]=useState(false), [menu,setMenu]=useState(false);
+  const next=(n:number)=>setActive(v=>(v+n+cars.length)%cars.length);
+  return <div className="apex-ref-home">
+    <section className="apex-stage">
+      <div className="apex-scene" aria-hidden="true"><div className="scene-sky"/><div className="scene-moon"/><div className="scene-architecture"/><div className="scene-floor"/></div>
+      <header className="apex-header">
+        <Link href="/" className="apex-brand">APE<span>X</span></Link>
+        <nav className="apex-nav">
+          <Link className="nav-active" href="/"><Home size={14}/>Home</Link>
+          <Link href="/cars">Shop <ChevronDown size={13}/></Link>
+          <Link href="/products">Collections <ChevronDown size={13}/></Link>
+          <Link href="/about">About</Link><Link href="/admin">Dashboard</Link><Link href="/contact">Contact</Link>
+        </nav>
+        <div className="apex-search"><Search size={17}/><span>Search for cars, accessories...</span><kbd>Ctrl K</kbd></div>
+        <div className="apex-actions"><button aria-label="Theme"><Sun/></button><Link href="/wishlist" aria-label="Wishlist"><Heart/></Link><Link href="/cart" className="cart-action" aria-label="Cart"><ShoppingCart/><i>2</i></Link><Link href="/auth" className="avatar"><UserRound/></Link></div>
+        <button className="apex-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X/>:<Menu/>}</button>
+        {menu&&<nav className="apex-mobile-menu">{["Home","Shop","Collections","About","Dashboard","Contact"].map((x,i)=><Link key={x} href={["/","/cars","/products","/about","/admin","/contact"][i]} onClick={()=>setMenu(false)}>{x}</Link>)}</nav>}
+      </header>
+      <div className="apex-hero-copy">
+        <p className="eyebrow">// AUTOMOTIVE LIFESTYLE</p>
+        <h1>ENGINEERED<br/><i>FOR THE</i><br/><em>OBSESSED.</em></h1>
+        <p className="hero-description">More than a store. A lifestyle for true automotive enthusiasts.<br/>Premium cars, iconic brands, and exclusive accessories.</p>
+        <div className="hero-ctas"><Link href="/cars" className="btn-red">Explore Collection <ArrowRight size={17}/></Link><Link href="/about" className="btn-glass"><Play size={14}/> Watch Video <ChevronRight size={17}/></Link></div>
       </div>
-    </div>
-  );
+      <div className="apex-car-visual">
+        <div className="car-glow"/>
+        <Image src={cars[active].image} alt={cars[active].name} fill priority sizes="(max-width: 800px) 100vw, 65vw" className={"hero-car tone-"+cars[active].tone}/>
+        <div className="car-caption"><span>APEX / PERFORMANCE SERIES</span><b>GT · 2026</b></div>
+      </div>
+      <aside className="color-picker">
+        <div className="picker-heading"><span>Choose Color</span><small>01 / 03</small></div>
+        <div className="color-dots">{colors.map((c,i)=><button key={c.name} aria-label={c.name} title={c.name} onClick={()=>setColor(i)} className={color===i?"selected":""} style={{background:c.hex}}/>)}</div>
+        <div className="picker-car"><Image src="/cars/apex-velocity-gt.png" alt="APEX car preview" fill sizes="190px" className={"tone-"+["dark","silver","red","blue","yellow"][color]}/></div>
+        <div className="picker-foot"><span>{colors[color].name}</span><ArrowRight size={16}/></div>
+      </aside>
+      <div className="carousel-shell">
+        <button className="carousel-arrow" aria-label="Previous car" onClick={()=>next(-1)}><ChevronLeft/></button>
+        <div className="car-options">{cars.map((car,i)=><button key={car.name} onClick={()=>setActive(i)} className={"car-option "+(active===i?"chosen":"")}>
+          <span className="option-image"><Image src={car.image} alt="" fill sizes="220px" className={"tone-"+car.tone}/></span><span>{car.name}</span><b>{car.price}</b>
+        </button>)}</div>
+        <button className="carousel-arrow" aria-label="Next car" onClick={()=>next(1)}><ChevronRight/></button>
+      </div>
+      <div className="carousel-progress"><i/><i/><i/></div>
+      <span className="stage-index">01 — 04 <b>●</b></span>
+    </section>
+    <section className="apex-feature">
+      <div className="feature-backdrop"><Image src="/cars/apex-velocity-gt.png" alt="" fill sizes="70vw"/></div>
+      <div className="feature-intro"><span className="eyebrow red-eyebrow">// CURATED EXCELLENCE</span><h2>PREMIUM<br/>COLLECTION</h2><p>Exclusive selection of the world's most iconic automotive masterpieces.</p><Link href="/products" className="btn-outline">View All Collection <ChevronRight size={17}/></Link></div>
+      <article className="watch-feature"><div className="watch-text"><span>// LIMITED EDITION</span><h3>APEX Heritage<br/>Chronograph</h3><p>A tribute to automotive excellence.</p><strong>$12,999 <del>$15,999</del></strong><div><Link href="/products?category=motorsport-watches">Add to Cart <ShoppingCart size={14}/></Link><button onClick={()=>setLiked(!liked)} aria-label="Save watch"><Heart size={16} fill={liked?"currentColor":"none"}/></button></div></div><div className="watch-art"><div className="watch-strap"/><div className="watch-face"><b>APEX</b><i>12</i><span>CHRONOGRAPH</span></div></div></article>
+      <div className="trust-items"><div><b>♜</b><span><strong>20+</strong><small>Premium Brands</small></span></div><div><b>◇</b><span><strong>100%</strong><small>Authentic Products</small></span></div><div><b>◉</b><span><strong>24/7</strong><small>Support</small></span></div></div>
+    </section>
+    <footer className="apex-footer"><Link href="/" className="apex-brand">APE<span>X</span></Link><p>THE ART OF MOTION. THE PURSUIT OF MORE.</p><div><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/admin">Dashboard</Link></div><small>© 2026 APEX AUTOMOTIVE LIFESTYLE</small></footer>
+    <div className="apex-audio"><button className="audio-play" onClick={()=>setPlaying(!playing)} aria-label={playing?"Pause":"Play"}>{playing?<Pause size={17}/>:<Play size={17}/>}</button><button className="audio-volume" aria-label="Volume"><Volume2 size={15}/></button><span>Apex Vibes <i>—</i> Drive Forever</span><div className={"audio-wave "+(playing?"active":"")}>{Array.from({length:28},(_,i)=><i key={i} style={{height:(5+(i*7)%17)+"px"}}/>)}</div><button className="audio-top" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>⌃</button></div>
+  </div>;
 }
